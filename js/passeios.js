@@ -26,7 +26,7 @@ function pedaco12(cx,cy){ const n=CT*T,c=tela2(n,n),g=c.getContext('2d'),X=cx*CT
 /* ondas que vão e voltam na areia */
 function desPasseio(D){ if(LUGAR==='praia') D.push([-70,()=>{ const p=Math.max(1,U*.05); for(let k=0;k<2;k++){ const v=(Math.sin(AGORA*.55+k*2.2)+1)/2; G.fillStyle=`rgba(255,255,255,${.5-.3*v})`; for(let x=-6;x<33;x+=.22){ const y=3.62+Math.sin(x*.9)*.18+Math.sin(x*2.3)*.07+v*.42-k*.62+Math.sin(x*1.7+AGORA*.5)*.05; G.fillRect(x*U,y*U,.23*U,p); } } }]); }
 /* achados do dia em cada lugar */
-function chegaPasseio(){ const l=LUG12[LUGAR]; if(!l) return; const z=S.z; if(!z.ach||z.ach.d!==S.dia) z.ach={d:S.dia}; if(!z.pass[LUGAR]){ z.pass[LUGAR]=1; ganha({coins:40,xp:15,amor:1}); setTimeout(()=>aviso(`Primeira vez ${LUGAR==='bosque'?'no':'na'} ${l.n.toLowerCase()}! Você ganhou 40 moedas.`,'mapa'),900); } conta('pass12'); if(z.ach[LUGAR]) return; z.ach[LUGAR]=1; for(let i=0;i<4;i++){ const v=vaga(13.5,7.5,1.5,9,(x,y)=>y>3); if(v) larga12(l.a[(i+S.dia)%4],v[0],v[1],{dur:9999}); } }
+function chegaPasseio(){ const l=LUG12[LUGAR]; if(!l) return; const z=S.z; if(!z.ach||z.ach.d!==S.dia) z.ach={d:S.dia}; if(!z.pass[LUGAR]){ z.pass[LUGAR]=1; ganha({coins:40,xp:15,amor:1}); setTimeout(()=>aviso(`Primeira vez ${{bosque:'no',parque:'no',termas:'nas'}[LUGAR]||'na'} ${l.n.toLowerCase()}! Você ganhou 40 moedas.`,'mapa'),900); } conta('pass12'); if(z.ach[LUGAR]) return; z.ach[LUGAR]=1; for(let i=0;i<4;i++){ const v=vaga(13.5,7.5,1.5,9,(x,y)=>y>3); if(v) larga12(l.a[(i+S.dia)%4],v[0],v[1],{dur:9999}); } }
 
 /* ==================== minijogos ==================== */
 const jogador=()=>gatosCena(1)[0], tj=c=>Math.max(0,Math.ceil(c.dur-c.s)), relo=(c,x)=>placar(`${x} <span class="rel12">${tj(c)} s</span>`);

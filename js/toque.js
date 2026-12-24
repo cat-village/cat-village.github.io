@@ -17,7 +17,7 @@ const fimToque=e=>{ const t=TOQ; if(!t||t.id!==e.pointerId) return; TOQ=null; if
   if(t.pen){ if(t.b) aciona(t.b); else if(t.el.id==='painel') t.el.click(); } else if(e.type==='pointerup'&&t.b&&!t.b.isConnected) aciona(t.b); };
 document.addEventListener('pointerup',fimToque,true); document.addEventListener('pointercancel',fimToque,true);
 /* um toque no mundo pode abrir um painel ou uma cena na hora; o clique atrasado desse mesmo toque não vale para o que acabou de abrir */
-let tMundo=-1e9,noMundo=false; document.addEventListener('pointerdown',e=>{ noMundo=e.target.id==='tela'; },true); document.addEventListener('pointerup',()=>{ if(noMundo) tMundo=agoraMs(); noMundo=false; },true);
+let tMundo=-1e9,noMundo=false; document.addEventListener('pointerdown',e=>{ noMundo=e.target.id==='tela'; if(!noMundo) tMundo=-1e9; },true); document.addEventListener('pointerup',()=>{ if(noMundo) tMundo=agoraMs(); noMundo=false; },true);
 document.addEventListener('click',e=>{ if(e.isTrusted&&e.target.id!=='tela'&&agoraMs()-tMundo<600){ tMundo=-1e9; e.stopImmediatePropagation(); e.preventDefault(); } },true);
 /* o clique que o navegador ainda mande depois da caneta não conta de novo */
 document.addEventListener('click',e=>{ if(e.isTrusted&&!campo(e.target)&&agoraMs()-tCaneta<700){ e.stopImmediatePropagation(); e.preventDefault(); } },true);
