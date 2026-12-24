@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cat Village">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#f7b6bf">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="site.webmanifest">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<link rel="icon" type="image/png" href="icones/icone-192.png">
+<title>Cat Village</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas id="tela" aria-label="Cat Village, jogo de cuidar de gatos"></canvas>
+<div id="mundo"></div>
+<header class="topo">
+  <button class="pil nivel" data-a="niveis" aria-label="Níveis e habilidades"><span data-ico="estrela"></span><b id="nv">1</b><div class="xpb"><i id="xp"></i></div></button>
+  <div class="pil" title="Moedas"><span data-ico="moeda"></span><span id="coins">0</span></div>
+  <div class="pil" title="Corações"><span data-ico="amor"></span><span id="amor">0</span></div>
+  <span class="esp"></span>
+  <button class="pil" id="hoje" data-a="hoje" aria-label="Tarefas de hoje"><span data-ico="presente"></span><span id="hojeN">0/3</span></button>
+  <button class="pil" id="lugar" data-a="estacao" aria-label="Estação e clima">Fazenda</button>
+  <button class="red" data-a="ajustes" aria-label="Ajustes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4a2f4f" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h2M12 17h8"/><circle cx="16" cy="7" r="2.6"/><circle cx="9" cy="17" r="2.6"/></svg></button>
+</header>
+<div id="missao" hidden></div>
+<nav id="comodos" aria-label="Cômodos da casa" hidden></nav>
+<nav class="baixo" aria-label="Menu do jogo">
+  <button data-a="gatos"><span data-ico="apalpar"></span>Gatos</button>
+  <button data-a="livro"><span data-ico="livro"></span>Livro</button>
+  <button data-a="decorar"><span data-ico="sofa|#5a97a8"></span>Decorar</button>
+  <button data-a="estoque"><span data-ico="mochila"></span>Inventário</button>
+  <button data-a="lugares"><span data-ico="casa"></span>Lugares</button>
+  <button data-a="visual"><span data-ico="acc:palha"></span>Visual</button>
+</nav>
+<div id="modo"></div>
+<div id="painel"></div>
+<div id="tutor" role="status" hidden></div>
+<div id="anel" hidden></div>
+<div id="seta" aria-hidden="true" hidden><i></i></div>
+<div id="aviso" role="status"></div>
+<div id="veu"></div>
+<div id="vire" role="alert"><svg width="150" height="150" viewBox="0 0 150 150" fill="none" stroke="#4a2f4f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="ipad"><path d="M48 30 52 14 66 26M102 30 98 14 84 26"/><rect x="42" y="26" width="66" height="98" rx="10" fill="#fffaf3"/><path d="M62 70v5M88 70v5M70 86q5 5 5 0 0 5 5 0"/></g></svg><h2>Vire o iPad de lado</h2><p>Cat Village é para jogar com o iPad deitado. A vila espera por você.</p><p class="peq">Se a tela não girar, abra a Central de Controle e desligue o cadeado de rotação.</p></div>
+<div id="carga"><h1>Cat Village</h1><div><i></i></div><p>Acordando os gatinhos...</p></div>
+<script src="arte/base.js"></script>
+<script src="arte/pessoa.js"></script>
+<script src="arte/gatos.js"></script>
+<script src="arte/filhotes.js"></script>
+<script src="arte/racas.js"></script>
+<script src="arte/epocas.js"></script>
+<script src="arte/cuidados.js"></script>
+<script src="arte/casa.js"></script>
+<script src="arte/ferramentas.js"></script>
+<script src="js/dados.js"></script>
+<script src="js/mundo.js"></script>
+<script src="js/som.js"></script>
+<script src="js/jogo.js"></script>
+<script src="js/extras.js"></script>
+<script src="js/cuidados.js"></script>
+<script src="js/casa.js"></script>
+<script src="js/cartas.js"></script>
+<script src="js/tutorial.js"></script>
+<script src="js/livro.js"></script>
+<script src="js/toque.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
