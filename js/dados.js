@@ -4,6 +4,11 @@ const NX = 36, NY = 30;       // tamanho da fazenda em quadrados
 const IDADE_ADULTO = 5, IDADE_JOVEM = 8, IDADE_IDOSO = 25; // em meses de gato (o ritmo fica em cuidados.js): filhote até 5, jovem até 8, idoso a partir de 25
 const GESTACAO = 240;         // segundos de gravidez
 /* peso: 0 a 100, com 50 no meio. Sem comida cai, comendo sobe, comendo de barriga cheia engorda */
+/* Ritmo dos cuidados: quanto menor, mais tempo sobra para o resto do jogo.
+   base: velocidade geral; calmo: extra do modo tranquilo; de `cheio` gatos em diante cada um pede menos, até `piso`.
+   Com um menu aberto ou decorando, as necessidades param. */
+const FOLGA = {base:.32, calmo:.45, cheio:4, piso:.5};
+const folga = () => (typeof ABERTO!=='undefined'&&ABERTO)||MODO&&MODO.t!=='laser' ? 0 : FOLGA.base*(calmo14()?FOLGA.calmo:1)*Math.max(FOLGA.piso,Math.min(1,Math.sqrt(FOLGA.cheio/S.gatos.length)));
 const PESO = {fome:.06, volta:.008, refeicao:[2,5,8], petisco:3, brincar:3};
 const CORPO = [{ate:14,n:'Muito magro',f:'Muito magra',g:-.24,d:'Precisa comer bem para se recuperar.'},{ate:34,n:'Magro',f:'Magra',g:-.12,d:'Umas refeições a mais resolvem.'},{ate:66,n:'Peso ideal',f:'Peso ideal',g:0,d:'Está em ótima forma.'},{ate:86,n:'Gordinho',f:'Gordinha',g:.2,d:'Espere a fome bater antes de dar comida.'},{ate:101,n:'Muito gordinho',f:'Muito gordinha',g:.4,d:'Menos comida e mais brincadeira ajudam.'}];
 
