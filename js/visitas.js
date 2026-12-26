@@ -67,7 +67,7 @@ function simDiego(dt){ if(!DG.on){ if(!passeio()&&calmo()&&(tDg-=dt)<=0){ tDg=rn
   const cheg=segueRota(DG,3.2,dt); DG.faz=cheg?DG.pose:'anda'; if(DG.fala>0) DG.fala-=dt; DG.t-=dt; if(MODO||CN) return;
   if(DG.fase==='vem'){ if(cheg||DG.t<0) oiDiego(); }
   else if(DG.fase==='oi'){ if(DG.t<=0){ DG.pose=''; DG.fase='fica'; DG.t=.4; } }
-  else if(DG.fase==='vai'){ if(cheg){ const c=DG.g; if(!S.gatos.includes(c)||longe(c,DG)>1.9){ DG.fase='fica'; DG.t=.6; return; } viraD(c); c.vira=DG.x<c.x; DG.fase='mima'; DG.pose='cuida'; DG.t=3.6; c.st_={m:'senta',t:5,deita:false}; c.mimado=3.4; c.car=lim(c.car+14); ronrom(); for(let i=0;i<3;i++) flut(c,'','amor',i*3); } else if(DG.t<0){ DG.fase='fica'; DG.t=1; } }
+  else if(DG.fase==='vai'){ if(cheg){ const c=DG.g; if(!S.gatos.includes(c)||longe(c,DG)>1.9){ DG.fase='fica'; DG.t=.6; return; } viraD(c); c.vira=DG.x<c.x; DG.fase='mima'; DG.pose='cuida'; DG.t=3.6; c.st_={m:'senta',t:5,deita:false}; c.mimado=3.4; c.car=lim(c.car+14); ronrom(c); for(let i=0;i<3;i++) flut(c,'','amor',i*3); } else if(DG.t<0){ DG.fase='fica'; DG.t=1; } }
   else if(DG.fase==='mima'){ if(DG.t<=0){ DG.pose=''; DG.n++; DG.fase='fica'; DG.t=rnd(1,2.5); } }
   else if(DG.fase==='tchau'){ if(DG.pose&&DG.t<=0){ DG.pose=''; DG.path=rota(DG.x,DG.y,...(PORTA[LUGAR]||(()=>ENT12[LUGAR]))()); DG.t=20; } else if(!DG.pose&&(cheg||DG.t<0||longe(DG,EU)>LW/2/CAM.az+4)) DG.on=false; }
   else if(DG.t<=0){ if(AGORA>DG.fim&&!DG.pres){ DG.fase='tchau'; viraD(EU); DG.pose='acena'; DG.t=2.4; DG.fala=0; for(let i=0;i<3;i++) flut(DG,'','amor',i); return; } if(longe(DG,EU)>3.4){ const v=vaga(EU.x,EU.y,1,1.8); if(v) DG.path=rota(DG.x,DG.y,...v); DG.t=rnd(2,4); return; } if(DG.n<4&&Math.random()<.75&&mimaDiego()) return; viraD(EU); DG.t=rnd(2.5,5); } }
