@@ -27,7 +27,7 @@
   <button class="pil" id="lugar" data-a="estacao" aria-label="Estação e clima">Fazenda</button>
   <button class="red" data-a="ajustes" aria-label="Ajustes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4a2f4f" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h2M12 17h8"/><circle cx="16" cy="7" r="2.6"/><circle cx="9" cy="17" r="2.6"/></svg></button>
 </header>
-<div id="missao" hidden></div>
+<div id="missao" data-a="miss17" role="button" aria-label="Missão atual" hidden></div>
 <nav id="comodos" aria-label="Cômodos da casa" hidden></nav>
 <nav class="baixo" aria-label="Menu do jogo">
   <button data-a="gatos"><span data-ico="apalpar"></span>Gatos</button>
@@ -37,6 +37,7 @@
   <button data-a="lugares"><span data-ico="casa"></span>Lugares</button>
   <button data-a="visual"><span data-ico="acc:palha"></span>Visual</button>
   <button data-a="mais" id="mais12"><span data-ico="estrela"></span>Mais</button>
+  <button data-a="rec17" id="rec17" aria-label="Recolher o menu"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ab" d="M9 5l7 7-7 7"/><path class="fe" d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></button>
 </nav>
 <div id="modo"></div>
 <div id="painel"></div>
@@ -45,7 +46,7 @@
 <div id="seta" aria-hidden="true" hidden><i></i></div>
 <div id="aviso" role="status"></div>
 <div id="veu"></div>
-<div id="vire" role="alert"><svg width="150" height="150" viewBox="0 0 150 150" fill="none" stroke="#4a2f4f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="ipad"><path d="M48 30 52 14 66 26M102 30 98 14 84 26"/><rect x="42" y="26" width="66" height="98" rx="10" fill="#fffaf3"/><path d="M62 70v5M88 70v5M70 86q5 5 5 0 0 5 5 0"/></g></svg><h2>Vire o iPad de lado</h2><p>Cat Village é para jogar com o iPad deitado. A vila espera por você.</p><p class="peq">Se a tela não girar, abra a Central de Controle e desligue o cadeado de rotação.</p></div>
+<div id="vire" role="alert"><svg width="150" height="150" viewBox="0 0 150 150" fill="none" stroke="#4a2f4f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="ipad"><path d="M48 30 52 14 66 26M102 30 98 14 84 26"/><rect x="42" y="26" width="66" height="98" rx="10" fill="#fffaf3"/><path d="M62 70v5M88 70v5M70 86q5 5 5 0 0 5 5 0"/></g></svg><h2>Vire o dispositivo</h2><p>Cat Village é para jogar com a tela deitada. A vila espera por você.</p><p class="peq">Se a tela não girar, desligue o bloqueio de rotação do aparelho.</p></div>
 <div id="carga"><h1>Cat Village</h1><div><i></i></div><p>Acordando os gatinhos...</p></div>
 <script src="arte/base.js"></script>
 <script src="arte/pessoa.js"></script>
@@ -60,6 +61,7 @@
 <script src="arte/diego.js"></script>
 <script src="arte/vila13.js"></script>
 <script src="arte/vila14.js"></script>
+<script src="arte/diagonal.js"></script>
 <script src="js/dados.js"></script>
 <script src="js/mundo.js"></script>
 <script src="js/som.js"></script>
@@ -86,6 +88,7 @@
 <script src="js/viagem.js"></script>
 <script src="js/conforto.js"></script>
 <script src="js/toque.js"></script>
+<script src="js/hud.js"></script><script src="js/obra.js"></script>
 <script src="js/ui.js"></script>
 </body>
 </html>
